@@ -14,27 +14,40 @@ const attachmentRoutes = require("./routes/attachments");
 
 const app = express();
 
+// ✅ CORS (works for phone + other systems)
+app.use(
+  cors({
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 // Middleware
-app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve uploaded files
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// Serve static frontend
+// Serve static frontend (public folder)
 app.use(express.static(path.join(__dirname, "public")));
 
-// Routes
+// API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/boards", boardRoutes);
 app.use("/api/lists", listRoutes);
 app.use("/api/cards", cardRoutes);
 app.use("/api/attachments", attachmentRoutes);
 
-// Health check endpoint
+// ✅ Health check (API)
 app.get("/api/health", (req, res) => {
-  res.json({ status: "OK", message: "Trello-like API is running" });
+  res.json({ status: "OK", message: "Trello-like API is running ✅" });
+});
+
+// ✅ Health check (simple)
+app.get("/health", (req, res) => {
+  res.send("OK ✅");
 });
 
 // ✅ Root should open frontend
@@ -55,12 +68,14 @@ app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
 
-const PORT = config.port;
+// ✅ Railway-safe PORT + HOST (MOST IMPORTANT)
+const PORT = process.env.PORT || config.port || 3000;
+const HOST = "0.0.0.0";
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-    console.log(`Environment: ${config.env}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`✅ Server is running on http://${HOST}:${PORT}`);
+    console.log(`✅ Environment: ${config.env}`);
   });
 }
 

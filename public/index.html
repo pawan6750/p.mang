@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Management App</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -17,20 +13,10 @@
             padding: 20px;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1400px; margin: 0 auto; }
 
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 30px;
-        }
-
-        h2 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-        }
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+        h2 { color: #2c3e50; margin-bottom: 20px; }
 
         .auth-section {
             background: white;
@@ -40,9 +26,7 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
+        .form-group { margin-bottom: 15px; }
 
         label {
             display: block;
@@ -59,10 +43,7 @@
             font-size: 14px;
         }
 
-        textarea {
-            resize: vertical;
-            min-height: 60px;
-        }
+        textarea { resize: vertical; min-height: 60px; }
 
         button {
             background: #3498db;
@@ -76,26 +57,13 @@
             margin-top: 5px;
         }
 
-        button:hover {
-            background: #2980b9;
-        }
+        button:hover { background: #2980b9; }
 
-        .logout-btn {
-            background: #e74c3c;
-        }
+        .logout-btn { background: #e74c3c; }
+        .logout-btn:hover { background: #c0392b; }
 
-        .logout-btn:hover {
-            background: #c0392b;
-        }
-
-        .back-btn {
-            background: #95a5a6;
-            margin-bottom: 20px;
-        }
-
-        .back-btn:hover {
-            background: #7f8c8d;
-        }
+        .back-btn { background: #95a5a6; margin-bottom: 20px; }
+        .back-btn:hover { background: #7f8c8d; }
 
         .boards-section {
             background: white;
@@ -119,19 +87,10 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
-        .board h3 {
-            color: #2c3e50;
-            margin-bottom: 5px;
-        }
+        .board h3 { color: #2c3e50; margin-bottom: 5px; }
+        .board p { color: #7f8c8d; font-size: 14px; }
 
-        .board p {
-            color: #7f8c8d;
-            font-size: 14px;
-        }
-
-        .board-view {
-            display: none;
-        }
+        .board-view { display: none; }
 
         .board-header {
             background: white;
@@ -180,27 +139,11 @@
             transition: all 0.2s;
         }
 
-        .card:hover {
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
+        .card:hover { box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
 
-        .card-title {
-            font-weight: 500;
-            color: #2c3e50;
-            margin-bottom: 5px;
-        }
-
-        .card-description {
-            color: #7f8c8d;
-            font-size: 12px;
-            margin-bottom: 5px;
-        }
-
-        .card-due-date {
-            color: #e74c3c;
-            font-size: 11px;
-            font-weight: 500;
-        }
+        .card-title { font-weight: 500; color: #2c3e50; margin-bottom: 5px; }
+        .card-description { color: #7f8c8d; font-size: 12px; margin-bottom: 5px; }
+        .card-due-date { color: #e74c3c; font-size: 11px; font-weight: 500; }
 
         .add-list-form, .add-card-form {
             background: #dfe1e6;
@@ -209,9 +152,7 @@
             margin-top: 10px;
         }
 
-        .add-list-form input, .add-card-form input {
-            margin-bottom: 10px;
-        }
+        .add-list-form input, .add-card-form input { margin-bottom: 10px; }
 
         .message {
             padding: 10px;
@@ -219,17 +160,8 @@
             border-radius: 4px;
         }
 
-        .success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-
-        .error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
 
         .token-display {
             background: #f8f9fa;
@@ -247,23 +179,8 @@
             margin: 0;
         }
 
-        .delete-btn {
-            background: #e74c3c;
-            color: white;
-        }
-
-        .delete-btn:hover {
-            background: #c0392b;
-        }
-
-        .move-btn {
-            background: #9b59b6;
-            color: white;
-        }
-
-        .move-btn:hover {
-            background: #8e44ad;
-        }
+        .move-btn { background: #9b59b6; color: white; }
+        .move-btn:hover { background: #8e44ad; }
 
         .card-actions {
             display: flex;
@@ -280,9 +197,7 @@
         }
 
         .move-card-form select,
-        .move-card-form input {
-            margin-bottom: 10px;
-        }
+        .move-card-form input { margin-bottom: 10px; }
     </style>
 </head>
 <body>
@@ -291,6 +206,7 @@
 
         <div class="auth-section">
             <h2>Authentication</h2>
+
             <div id="loginForm">
                 <div class="form-group">
                     <label>Email:</label>
@@ -336,7 +252,6 @@
 
         <div id="messageArea"></div>
 
-        <!-- Boards View -->
         <div id="boardsSection" class="boards-section" style="display: none;">
             <h2>Your Boards</h2>
             <div class="form-group">
@@ -346,7 +261,6 @@
             <div id="boardsList"></div>
         </div>
 
-        <!-- Board Detail View -->
         <div id="boardView" class="board-view">
             <button class="back-btn" onclick="showBoardsView()">← Back to Boards</button>
             <div class="board-header">
@@ -358,169 +272,168 @@
     </div>
 
     <script>
-        const API_BASE = 'http://localhost:3000/api';
-        let token = localStorage.getItem('token');
+        // ✅ FINAL FIX: Works on Render + all devices (no localhost)
+        const API_BASE = "/api";
+
+        let token = localStorage.getItem("token");
         let currentBoardId = null;
-        let allLists = []; // Store all lists for the current board
+        let allLists = [];
 
         if (token) {
             showAuthenticated();
+            loadBoards();
         }
 
         function showMessage(text, type) {
-            const area = document.getElementById('messageArea');
+            const area = document.getElementById("messageArea");
             area.innerHTML = `<div class="message ${type}">${text}</div>`;
-            setTimeout(() => {
-                area.innerHTML = '';
-            }, 5000);
+            setTimeout(() => (area.innerHTML = ""), 5000);
         }
 
         function showRegisterForm() {
-            document.getElementById('loginForm').style.display = 'none';
-            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById("loginForm").style.display = "none";
+            document.getElementById("registerForm").style.display = "block";
         }
 
         function showLoginForm() {
-            document.getElementById('registerForm').style.display = 'none';
-            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById("registerForm").style.display = "none";
+            document.getElementById("loginForm").style.display = "block";
         }
 
         async function register() {
-            const username = document.getElementById('regUsername').value;
-            const email = document.getElementById('regEmail').value;
-            const password = document.getElementById('regPassword').value;
-            const accountType = document.getElementById('regAccountType').value;
+            const username = document.getElementById("regUsername").value;
+            const email = document.getElementById("regEmail").value;
+            const password = document.getElementById("regPassword").value;
+            const accountType = document.getElementById("regAccountType").value;
 
             try {
                 const response = await fetch(`${API_BASE}/auth/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, email, password, account_type: accountType })
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, email, password, account_type: accountType }),
                 });
 
                 const data = await response.json();
                 if (response.ok) {
                     token = data.token;
-                    localStorage.setItem('token', token);
-                    showMessage('Registration successful!', 'success');
+                    localStorage.setItem("token", token);
+                    showMessage("Registration successful!", "success");
                     showAuthenticated();
                     loadBoards();
                 } else {
-                    showMessage(data.error || 'Registration failed', 'error');
+                    showMessage(data.error || "Registration failed", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
         async function login() {
-            const email = document.getElementById('loginEmail').value;
-            const password = document.getElementById('loginPassword').value;
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
 
             try {
                 const response = await fetch(`${API_BASE}/auth/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password }),
                 });
 
                 const data = await response.json();
                 if (response.ok) {
                     token = data.token;
-                    localStorage.setItem('token', token);
-                    showMessage('Login successful!', 'success');
+                    localStorage.setItem("token", token);
+                    showMessage("Login successful!", "success");
                     showAuthenticated();
                     loadBoards();
                 } else {
-                    showMessage(data.error || 'Login failed', 'error');
+                    showMessage(data.error || "Login failed", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
         function logout() {
             token = null;
-            localStorage.removeItem('token');
-            document.getElementById('authStatus').style.display = 'none';
-            document.getElementById('boardsSection').style.display = 'none';
-            document.getElementById('boardView').style.display = 'none';
-            document.getElementById('loginForm').style.display = 'block';
-            showMessage('Logged out successfully', 'success');
+            localStorage.removeItem("token");
+            document.getElementById("authStatus").style.display = "none";
+            document.getElementById("boardsSection").style.display = "none";
+            document.getElementById("boardView").style.display = "none";
+            document.getElementById("loginForm").style.display = "block";
+            showMessage("Logged out successfully", "success");
         }
 
         function showAuthenticated() {
-            document.getElementById('loginForm').style.display = 'none';
-            document.getElementById('registerForm').style.display = 'none';
-            document.getElementById('authStatus').style.display = 'block';
-            document.getElementById('tokenDisplay').textContent = 'Token: ' + token.substring(0, 50) + '...';
-            document.getElementById('boardsSection').style.display = 'block';
+            document.getElementById("loginForm").style.display = "none";
+            document.getElementById("registerForm").style.display = "none";
+            document.getElementById("authStatus").style.display = "block";
+            document.getElementById("tokenDisplay").textContent = "Token: " + token.substring(0, 50) + "...";
+            document.getElementById("boardsSection").style.display = "block";
         }
 
         function showBoardsView() {
-            document.getElementById('boardsSection').style.display = 'block';
-            document.getElementById('boardView').style.display = 'none';
+            document.getElementById("boardsSection").style.display = "block";
+            document.getElementById("boardView").style.display = "none";
             currentBoardId = null;
             loadBoards();
         }
 
         async function createBoard() {
-            const name = document.getElementById('newBoardName').value;
-            if (!name) {
-                showMessage('Please enter a board name', 'error');
-                return;
-            }
+            const name = document.getElementById("newBoardName").value;
+            if (!name) return showMessage("Please enter a board name", "error");
 
             try {
                 const response = await fetch(`${API_BASE}/boards`, {
-                    method: 'POST',
+                    method: "POST",
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`,
                     },
-                    body: JSON.stringify({ name })
+                    body: JSON.stringify({ name }),
                 });
 
                 const data = await response.json();
                 if (response.ok) {
-                    showMessage('Board created successfully!', 'success');
-                    document.getElementById('newBoardName').value = '';
+                    showMessage("Board created successfully!", "success");
+                    document.getElementById("newBoardName").value = "";
                     loadBoards();
                 } else {
-                    showMessage(data.error || 'Failed to create board', 'error');
+                    showMessage(data.error || "Failed to create board", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
         async function loadBoards() {
             try {
                 const response = await fetch(`${API_BASE}/boards`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
+                    headers: { "Authorization": `Bearer ${token}` },
                 });
 
                 const boards = await response.json();
                 if (response.ok) {
-                    const boardsList = document.getElementById('boardsList');
-                    if (boards.length === 0) {
-                        boardsList.innerHTML = '<p>No boards yet. Create your first board!</p>';
+                    const boardsList = document.getElementById("boardsList");
+
+                    if (!boards.length) {
+                        boardsList.innerHTML = "<p>No boards yet. Create your first board!</p>";
                     } else {
                         boardsList.innerHTML = boards.map(board => `
                             <div class="board" onclick="openBoard(${board.id})">
                                 <h3>${board.name}</h3>
-                                <p>${board.description || 'No description'}</p>
-                                <p style="font-size: 12px; color: #95a5a6;">Created: ${new Date(board.created_at).toLocaleDateString()}</p>
+                                <p>${board.description || "No description"}</p>
+                                <p style="font-size: 12px; color: #95a5a6;">
+                                    Created: ${new Date(board.created_at).toLocaleDateString()}
+                                </p>
                             </div>
-                        `).join('');
+                        `).join("");
                     }
                 } else {
-                    showMessage('Failed to load boards', 'error');
+                    showMessage("Failed to load boards", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
@@ -528,80 +441,81 @@
             currentBoardId = boardId;
             try {
                 const response = await fetch(`${API_BASE}/boards/${boardId}`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
+                    headers: { "Authorization": `Bearer ${token}` },
                 });
 
                 const board = await response.json();
                 if (response.ok) {
-                    document.getElementById('boardsSection').style.display = 'none';
-                    document.getElementById('boardView').style.display = 'block';
-                    document.getElementById('boardViewTitle').textContent = board.name;
-                    document.getElementById('boardViewDescription').textContent = board.description || 'No description';
+                    document.getElementById("boardsSection").style.display = "none";
+                    document.getElementById("boardView").style.display = "block";
+                    document.getElementById("boardViewTitle").textContent = board.name;
+                    document.getElementById("boardViewDescription").textContent = board.description || "No description";
                     loadLists(boardId);
                 } else {
-                    showMessage(board.error || 'Failed to load board', 'error');
+                    showMessage(board.error || "Failed to load board", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
         async function loadLists(boardId) {
             try {
                 const response = await fetch(`${API_BASE}/lists/board/${boardId}`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
+                    headers: { "Authorization": `Bearer ${token}` },
                 });
 
                 const lists = await response.json();
                 if (response.ok) {
-                    const listsContainer = document.getElementById('listsContainer');
-                    
-                    // Load cards for each list
+                    const listsContainer = document.getElementById("listsContainer");
+
                     const listsWithCards = await Promise.all(
                         lists.map(async (list) => {
                             const cardsResponse = await fetch(`${API_BASE}/cards/list/${list.id}`, {
-                                headers: {
-                                    'Authorization': `Bearer ${token}`
-                                }
+                                headers: { "Authorization": `Bearer ${token}` },
                             });
                             const cards = cardsResponse.ok ? await cardsResponse.json() : [];
                             return { ...list, cards };
                         })
                     );
 
-                    allLists = listsWithCards; // Store lists for move functionality
-                    
+                    allLists = listsWithCards;
+
                     listsContainer.innerHTML = listsWithCards.map(list => `
                         <div class="list">
                             <div class="list-header">
                                 <div class="list-title">${list.name}</div>
                             </div>
+
                             <div id="cards-${list.id}">
                                 ${list.cards.map((card, cardIndex) => `
                                     <div class="card" id="card-${card.id}">
                                         <div class="card-title">${card.title}</div>
-                                        ${card.description ? `<div class="card-description">${card.description}</div>` : ''}
-                                        ${card.due_date ? `<div class="card-due-date">Due: ${new Date(card.due_date).toLocaleDateString()}</div>` : ''}
+                                        ${card.description ? `<div class="card-description">${card.description}</div>` : ""}
+                                        ${card.due_date ? `<div class="card-due-date">Due: ${new Date(card.due_date).toLocaleDateString()}</div>` : ""}
+
                                         <div class="card-actions">
-                                            <button onclick="showMoveCardForm(${card.id}, ${list.id}, ${cardIndex})" class="btn-small move-btn">Move</button>
+                                            <button onclick="showMoveCardForm(${card.id}, ${list.id}, ${cardIndex})" class="btn-small move-btn">
+                                                Move
+                                            </button>
                                         </div>
+
                                         <div class="move-card-form" id="move-card-form-${card.id}" style="display: none;">
                                             <label>Move to List:</label>
                                             <select id="move-list-${card.id}">
-                                                ${listsWithCards.map(l => `<option value="${l.id}" ${l.id === list.id ? 'selected' : ''}>${l.name}</option>`).join('')}
+                                                ${listsWithCards.map(l => `<option value="${l.id}" ${l.id === list.id ? "selected" : ""}>${l.name}</option>`).join("")}
                                             </select>
+
                                             <label>Position (0 = top, leave empty for bottom):</label>
                                             <input type="number" id="move-position-${card.id}" placeholder="Position (optional)" min="0">
+
                                             <button onclick="moveCard(${card.id}, ${list.id})" class="btn-small">Move Card</button>
                                             <button onclick="cancelMoveCard(${card.id})" class="btn-small">Cancel</button>
                                         </div>
                                     </div>
-                                `).join('')}
+                                `).join("")}
                             </div>
+
                             <div class="add-card-form" id="add-card-form-${list.id}" style="display: none;">
                                 <input type="text" id="card-title-${list.id}" placeholder="Card title">
                                 <textarea id="card-description-${list.id}" placeholder="Description (optional)"></textarea>
@@ -609,9 +523,12 @@
                                 <button onclick="createCard(${list.id})">Add Card</button>
                                 <button onclick="cancelAddCard(${list.id})" class="btn-small">Cancel</button>
                             </div>
-                            <button onclick="showAddCardForm(${list.id})" class="btn-small" style="width: 100%; margin-top: 10px;">+ Add Card</button>
+
+                            <button onclick="showAddCardForm(${list.id})" class="btn-small" style="width: 100%; margin-top: 10px;">
+                                + Add Card
+                            </button>
                         </div>
-                    `).join('') + `
+                    `).join("") + `
                         <div class="list" style="background: #dfe1e6;">
                             <div class="add-list-form" id="add-list-form" style="display: none;">
                                 <input type="text" id="newListName" placeholder="List name">
@@ -622,62 +539,59 @@
                         </div>
                     `;
                 } else {
-                    showMessage('Failed to load lists', 'error');
+                    showMessage("Failed to load lists", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
         function showAddListForm() {
-            document.getElementById('add-list-form').style.display = 'block';
+            document.getElementById("add-list-form").style.display = "block";
         }
 
         function cancelAddList() {
-            document.getElementById('add-list-form').style.display = 'none';
-            document.getElementById('newListName').value = '';
+            document.getElementById("add-list-form").style.display = "none";
+            document.getElementById("newListName").value = "";
         }
 
         async function createList() {
-            const name = document.getElementById('newListName').value;
-            if (!name) {
-                showMessage('Please enter a list name', 'error');
-                return;
-            }
+            const name = document.getElementById("newListName").value;
+            if (!name) return showMessage("Please enter a list name", "error");
 
             try {
                 const response = await fetch(`${API_BASE}/lists`, {
-                    method: 'POST',
+                    method: "POST",
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`,
                     },
-                    body: JSON.stringify({ board_id: currentBoardId, name })
+                    body: JSON.stringify({ board_id: currentBoardId, name }),
                 });
 
                 const data = await response.json();
                 if (response.ok) {
-                    showMessage('List created successfully!', 'success');
-                    document.getElementById('newListName').value = '';
+                    showMessage("List created successfully!", "success");
+                    document.getElementById("newListName").value = "";
                     cancelAddList();
                     loadLists(currentBoardId);
                 } else {
-                    showMessage(data.error || 'Failed to create list', 'error');
+                    showMessage(data.error || "Failed to create list", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
         function showAddCardForm(listId) {
-            document.getElementById(`add-card-form-${listId}`).style.display = 'block';
+            document.getElementById(`add-card-form-${listId}`).style.display = "block";
         }
 
         function cancelAddCard(listId) {
-            document.getElementById(`add-card-form-${listId}`).style.display = 'none';
-            document.getElementById(`card-title-${listId}`).value = '';
-            document.getElementById(`card-description-${listId}`).value = '';
-            document.getElementById(`card-due-date-${listId}`).value = '';
+            document.getElementById(`add-card-form-${listId}`).style.display = "none";
+            document.getElementById(`card-title-${listId}`).value = "";
+            document.getElementById(`card-description-${listId}`).value = "";
+            document.getElementById(`card-due-date-${listId}`).value = "";
         }
 
         async function createCard(listId) {
@@ -685,124 +599,109 @@
             const description = document.getElementById(`card-description-${listId}`).value;
             const dueDateInput = document.getElementById(`card-due-date-${listId}`).value;
 
-            if (!title) {
-                showMessage('Please enter a card title', 'error');
-                return;
-            }
+            if (!title) return showMessage("Please enter a card title", "error");
 
             const body = { list_id: listId, title };
             if (description) body.description = description;
             if (dueDateInput) {
-                // Convert local datetime to ISO string
                 const dueDate = new Date(dueDateInput);
                 body.due_date = dueDate.toISOString();
             }
 
             try {
                 const response = await fetch(`${API_BASE}/cards`, {
-                    method: 'POST',
+                    method: "POST",
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`,
                     },
-                    body: JSON.stringify(body)
+                    body: JSON.stringify(body),
                 });
 
                 const data = await response.json();
                 if (response.ok) {
-                    showMessage('Card created successfully!', 'success');
+                    showMessage("Card created successfully!", "success");
                     cancelAddCard(listId);
                     loadLists(currentBoardId);
                 } else {
-                    showMessage(data.error || 'Failed to create card', 'error');
+                    showMessage(data.error || "Failed to create card", "error");
                 }
             } catch (error) {
-                showMessage('Error: ' + error.message, 'error');
+                showMessage("Error: " + error.message, "error");
             }
         }
 
         function showMoveCardForm(cardId, currentListId, currentPosition) {
-            // Hide all other move forms
             allLists.forEach(list => {
                 list.cards.forEach(card => {
                     const form = document.getElementById(`move-card-form-${card.id}`);
-                    if (form) form.style.display = 'none';
+                    if (form) form.style.display = "none";
                 });
             });
-            
-            // Show this card's move form
+
             const form = document.getElementById(`move-card-form-${cardId}`);
             if (form) {
-                form.style.display = 'block';
-                // Set default position to current position
+                form.style.display = "block";
                 document.getElementById(`move-position-${cardId}`).value = currentPosition;
             }
         }
 
         function cancelMoveCard(cardId) {
-            document.getElementById(`move-card-form-${cardId}`).style.display = 'none';
+            document.getElementById(`move-card-form-${cardId}`).style.display = "none";
         }
 
         async function moveCard(cardId, currentListId) {
             const targetListId = parseInt(document.getElementById(`move-list-${cardId}`).value);
             const positionInput = document.getElementById(`move-position-${cardId}`).value;
-            
-            // If moving to same list, use move-within-list endpoint
-            if (targetListId === currentListId) {
-                const position = positionInput === '' ? null : parseInt(positionInput);
-                
-                try {
+
+            const position = positionInput === "" ? null : parseInt(positionInput);
+
+            try {
+                if (targetListId === currentListId) {
                     const body = {};
                     if (position !== null) body.position = position;
-                    
+
                     const response = await fetch(`${API_BASE}/cards/${cardId}/move-within-list`, {
-                        method: 'POST',
+                        method: "POST",
                         headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${token}`
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`,
                         },
-                        body: JSON.stringify(body)
+                        body: JSON.stringify(body),
                     });
 
                     const data = await response.json();
                     if (response.ok) {
-                        showMessage('Card moved successfully!', 'success');
+                        showMessage("Card moved successfully!", "success");
                         cancelMoveCard(cardId);
                         loadLists(currentBoardId);
                     } else {
-                        showMessage(data.error || 'Failed to move card', 'error');
+                        showMessage(data.error || "Failed to move card", "error");
                     }
-                } catch (error) {
-                    showMessage('Error: ' + error.message, 'error');
-                }
-            } else {
-                // Moving to different list
-                const position = positionInput === '' ? null : parseInt(positionInput);
-                
-                try {
+                } else {
                     const body = { list_id: targetListId };
                     if (position !== null) body.position = position;
-                    
+
                     const response = await fetch(`${API_BASE}/cards/${cardId}/move`, {
-                        method: 'POST',
+                        method: "POST",
                         headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${token}`
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`,
                         },
-                        body: JSON.stringify(body)
+                        body: JSON.stringify(body),
                     });
 
                     const data = await response.json();
                     if (response.ok) {
-                        showMessage('Card moved successfully!', 'success');
+                        showMessage("Card moved successfully!", "success");
                         cancelMoveCard(cardId);
                         loadLists(currentBoardId);
                     } else {
-                        showMessage(data.error || 'Failed to move card', 'error');
+                        showMessage(data.error || "Failed to move card", "error");
                     }
-                } catch (error) {
-                    showMessage('Error: ' + error.message, 'error');
                 }
+            } catch (error) {
+                showMessage("Error: " + error.message, "error");
             }
         }
     </script>
