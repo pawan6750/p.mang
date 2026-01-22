@@ -5,6 +5,9 @@ require("dotenv").config();
 
 const config = require("./config/config");
 
+// ✅ AUTO DB INIT (creates tables automatically)
+const initDb = require("./database/initDb");
+
 // Import routes
 const authRoutes = require("./routes/auth");
 const boardRoutes = require("./routes/boards");
@@ -33,7 +36,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // Serve static frontend (public folder)
 app.use(express.static(path.join(__dirname, "public")));
 
-// API Routes
+// ✅ API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/boards", boardRoutes);
 app.use("/api/lists", listRoutes);
@@ -54,6 +57,9 @@ app.get("/health", (req, res) => {
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
+
+// ✅ Auto create tables on startup (Railway MySQL)
+initDb();
 
 // Error handling middleware
 app.use((err, req, res, next) => {

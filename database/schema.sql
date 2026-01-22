@@ -1,8 +1,5 @@
--- Create database
-CREATE DATABASE IF NOT EXISTS trello_app;
-USE trello_app;
+USE railway;
 
--- Users table
 CREATE TABLE IF NOT EXISTS users (
     id INT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(50) UNIQUE NOT NULL,
@@ -15,7 +12,6 @@ CREATE TABLE IF NOT EXISTS users (
     INDEX idx_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Boards table
 CREATE TABLE IF NOT EXISTS boards (
     id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
@@ -27,7 +23,6 @@ CREATE TABLE IF NOT EXISTS boards (
     INDEX idx_user_id (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Lists table
 CREATE TABLE IF NOT EXISTS lists (
     id INT PRIMARY KEY AUTO_INCREMENT,
     board_id INT NOT NULL,
@@ -40,7 +35,6 @@ CREATE TABLE IF NOT EXISTS lists (
     INDEX idx_position (position)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Cards table
 CREATE TABLE IF NOT EXISTS cards (
     id INT PRIMARY KEY AUTO_INCREMENT,
     list_id INT NOT NULL,
@@ -56,7 +50,6 @@ CREATE TABLE IF NOT EXISTS cards (
     INDEX idx_due_date (due_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Attachments table
 CREATE TABLE IF NOT EXISTS attachments (
     id INT PRIMARY KEY AUTO_INCREMENT,
     card_id INT NOT NULL,
