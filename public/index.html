@@ -272,8 +272,16 @@
     </div>
 
     <script>
-        // ✅ FINAL FIX: Works on Render + all devices (no localhost)
-        const API_BASE = "/api";
+        /**
+         * ✅ FINAL API BASE FIX
+         * - If opened from Railway backend -> use "/api"
+         * - If opened from GitHub Pages / other domain -> use full Railway URL
+         */
+        const RAILWAY_BACKEND = "https://project-management-production-53f9.up.railway.app";
+        const API_BASE =
+            window.location.hostname.includes("railway.app")
+                ? "/api"
+                : `${RAILWAY_BACKEND}/api`;
 
         let token = localStorage.getItem("token");
         let currentBoardId = null;
